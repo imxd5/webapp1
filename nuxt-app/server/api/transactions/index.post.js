@@ -1,5 +1,6 @@
 export default defineEventHandler(async(event) => {
-    const data = await readBody(event)
+    const body = await readBody(event)
+    const data = validateTransaction(body)
 
     const result = db.prepare(`
         INSERT INTO transactions (title, amount, type, category, date)
